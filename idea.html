@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Planted Idea</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>🌌 Living Storybook Universe</header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="garden.html">Back to Garden</a>
+  </nav>
+
+  <div class="section">
+    <h1>Your Idea</h1>
+    <p>This page represents a planted idea. 
+       Here you can expand it into a full story, add details, or connect it with other explorers’ ideas.</p>
+  </div>
+<div class="section"> 
+<h1>Your Planted Idea</h1> 
+<p id="ideaDisplay">No idea was planted yet.</p> </div>
+  <footer>
+    <p>&copy; 2026 Living Storybook Universe</p>
+  </footer>
+<script>
+  // Get the "text" parameter from the URL
+  const params = new URLSearchParams(window.location.search);
+  const ideaText = params.get("text");
+
+  // Show it on the page
+  if(ideaText) {
+    document.getElementById("ideaDisplay").textContent = ideaText;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Community Garden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+a:link(color:green)
+a:visited(color:orange)
+a:hover(color:red)
+a:active(color:yellow)
+</style>
+<body>
+  <header>🌌 Living Storybook Universe</header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="characters.html">Characters</a>
+    <a href="library.html">Library</a>
+    <a href="playground.html">Colors</a>
+    <a href="quests.html">Quests</a>
+    <a href="vault.html">Vault</a>
+  </nav>
+
+  <div class="section">
+    <h1>Community Garden</h1>
+    <p>Plant your ideas here. Each seed grows into a tree of knowledge. 
+       Click on a plant to explore more about it in a new page.</p>
+
+    <!-- Plant Idea Form -->
+    <form onsubmit="addIdea(event)">
+      <input id="ideaInput" placeholder="Plant your idea">
+      <button type="submit">Plant</button>
+    </form>
+
+    <!-- Garden Display -->
+    <div id="garden"></div>
+
+    <!-- Showcase Link -->
+    <p><a href="showcase.html"><h1><b><i><u>🌱 Visit the Garden Showcase</h1></b></u></i></a></p>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Living Storybook Universe</p>
+  </footer>
+
+ <script>
+function addIdea(e) {
+  e.preventDefault();
+  const idea = document.getElementById('ideaInput').value;
+  if(idea.trim() === "") return;
+
+  // Encode the idea into the URL
+  const link = document.createElement('a');
+  link.href = "idea.html?text=" + encodeURIComponent(idea);
+  link.textContent = "🌱 " + idea;
+
+  // Add to garden
+  document.getElementById('garden').appendChild(link);
+
+  // Clear input
+  document.getElementById('ideaInput').value = "";
+}
+</script>
+</body>
+</html>
